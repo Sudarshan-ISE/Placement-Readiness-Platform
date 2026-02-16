@@ -1,0 +1,251 @@
+/* KodNest Premium Build System - Quick Reference */
+
+/*
+CORE PRINCIPLES
+Calm • Intentional • Coherent • Confident
+
+NO (Don't use these)
+✗ Gradients
+✗ Glassmorphism
+✗ Neon colors
+✗ Animation noise
+✗ Drop shadows
+✗ Random spacing
+✗ Decorative fonts
+✗ Visual inconsistency
+
+COLOR PALETTE
+Background: #F7F6F3 (off-white)
+Primary Text: #111111 (nearly black)
+Accent: #8B0000 (deep red)
+Success: #4A7C59 (muted green)
+Warning: #A68B3D (muted amber)
+Borders: #E5E4E0
+[Max 4 colors per page]
+*/
+
+/*
+TYPOGRAPHY
+Headings: Georgia/Garamond serif, 400 weight, -0.02em letter-spacing
+→ H1: 42px (2.625rem)
+→ H2: 32px (2rem)
+→ H3: 24px (1.5rem)
+
+Body: System sans-serif (Segoe UI, BlinkMacSystemFont, etc.)
+→ Base: 16px (1rem), line-height 1.6
+→ Small: 15px (0.9375rem)
+→ XSmall: 14px (0.875rem)
+→ Max width for text: 720px
+
+SPACING SCALE
+xs:  8px  (--space-xs)
+sm:  16px (--space-sm)
+md:  24px (--space-md)
+lg:  40px (--space-lg)
+xl:  64px (--space-xl)
+
+[Use this scale ALWAYS. Never use 13px, 27px, etc.]
+
+COMPONENTS
+
+Button Primary
+→ Background: #8B0000, Text: white
+→ Border: 2px solid #8B0000
+→ Padding: 8px 16px
+→ Hover: #6B0000
+→ Transition: 200ms ease-in-out
+<button class="btn-primary">Action</button>
+
+Button Secondary
+→ Background: transparent, Text: #8B0000
+→ Border: 2px solid #8B0000
+→ Padding: 8px 16px
+→ Hover: light background
+<button class="btn-secondary">Action</button>
+
+Button Tertiary (ghost)
+→ No border, transparent background
+→ Text: #111111, Hover: light background
+<button class="btn-tertiary">Action</button>
+
+Input
+→ Border: 1px solid #E5E4E0
+→ Padding: 16px
+→ Radius: 6px
+→ Focus: 2px accent border + shadow
+<input type="text" placeholder="...">
+
+Card
+→ Background: white
+→ Border: 1px solid #E5E4E0 (no shadow)
+→ Padding: 24px
+→ Radius: 8px
+<div class="card">Content</div>
+
+Alert
+→ 4 types: success, warning, error, info
+→ Left border accent color
+→ Never blame user in error messages
+→ Always suggest next action
+
+INTERACTIONS
+Transitions: 150ms-200ms ease-in-out
+No bounce • No parallax • No excessive animation
+
+Focus State:
+→ 2px solid accent border
+→ Subtle shadow ring
+→ Never use outline: none without replacement
+
+Hover State:
+→ Subtle, intentional change
+→ Consistent across all interactive elements
+→ 150-200ms transition
+
+PAGE LAYOUT
+
+Global Structure:
+[Top Bar] sticky
+↓
+[Context Header]
+↓
+[Primary 70% | Secondary 30%]
+↓
+[Proof Footer] sticky
+
+Top Bar
+→ Left: Project name (serif heading)
+→ Center: Progress (Step X / Y)
+→ Right: Status badge (Not Started / In Progress / Shipped)
+→ Sticky to top, z-index: 500
+*/
+
+/*
+Context Header
+→ Large serif title (H1)
+→ One-line subtitle
+→ Clear purpose, no hype
+→ Background: #F7F6F3
+
+Primary Workspace (70%)
+→ Main product interaction area
+→ Cards, forms, content
+→ Scrollable if needed
+→ Padding: var(--space-lg)
+
+Secondary Panel (30%)
+→ Sticky, supporting role
+→ Step explanation card
+→ Prompt box (copyable)
+→ Action buttons
+→ NOT the primary focus
+
+Proof Footer
+→ Sticky to bottom
+→ 4 checkboxes: UI Built | Logic Working | Test Passed | Deployed
+→ Each checkbox shows proof input (textarea/file)
+→ Grid layout, responsive
+
+EMPTY STATE
+Icon + Title + Description + Action Button
+
+Example:
+📂
+No projects yet
+Create your first project to get started. Your projects will appear here.
+[Create Project]
+
+[Always provide next action. Never feel dead.]
+
+ERROR STATE
+Icon + Title + Description + Error Details + Help Section + Recovery Button
+
+Example:
+✕
+Failed to load content
+The server didn't respond. This might be a connection issue.
+
+[Error Code: 503 Service Unavailable]
+
+What you can do:
+• Check your internet connection
+• Wait a few moments and try again
+• Contact support
+
+[Try Again]
+
+[NEVER blame user. ALWAYS provide solution.]
+
+ACCESSIBILITY
+✓ Clear focus indicators (2px outline)
+✓ Sufficient color contrast (#111111 on #F7F6F3)
+✓ Semantic HTML (button, input, label)
+✓ Form labels with proper associations
+✓ 16px minimum font size for body
+✓ 1.6 line height minimum for readability
+✓ Keyboard navigation support
+
+RESPONSIVE BREAKS
+Desktop: Full layout (70/30 split)
+Tablet (1024px): Stack primary + secondary
+Mobile (768px): Single column, adjust type sizes
+Small (480px): Minimal padding, single column everything
+
+FILES
+design-tokens.css  → Colors, typography, spacing, transitions
+components.css     → Buttons, inputs, cards, alerts, etc.
+layout.css         → Top bar, context header, workspace, footer
+style-guide.html   → Living style guide (open in browser)
+DESIGN_SYSTEM.md   → Full documentation
+QUICK_REFERENCE.css→ This file
+
+QUICK START
+1. Import all 3 CSS files
+2. Wrap page in .app-container
+3. Use .top-bar → .context-header → .workspace-container → .proof-footer
+4. Use only defined CSS variables for spacing, colors, type
+5. Never override with custom values
+6. Test focus states and mobile responsiveness
+7. Check color contrast with contrast checker
+8. Verify no visual drift from style guide
+
+DEPLOYMENT CHECKLIST
+□ All spacing uses 8/16/24/40/64 scale
+□ All colors from palette (max 4)
+□ All text sizes defined (16px body minimum)
+□ All transitions 150-200ms ease-in-out
+□ Focus states visible and clear
+□ Error/empty states explain problem + solution
+□ Page follows layout structure
+□ Mobile responsive tested (480px, 768px, 1024px)
+□ No drop shadows (use borders instead)
+□ No gradients, glassmorphism, neon
+□ Heading serif (H1-H3), body sans-serif
+□ Border radius consistent (4px/6px/8px)
+□ Form labels present and associated
+□ Links have clear hover states
+□ Buttons have consistent sizing
+□ Cards and components align to grid
+□ Whitespace intentional, not accidental
+□ Visual hierarchy clear
+
+STATUS
+✓ Design System: Complete
+✓ Color System: Complete
+✓ Typography Scale: Complete
+✓ Spacing Scale: Complete
+✓ Component Library: Complete
+✓ Page Layout: Complete
+✓ Documentation: Complete
+
+→ Ready for product feature implementation
+
+REMEMBER
+"Everything must feel like one mind designed it."
+— Design Philosophy
+
+CALM     • No flashiness, no noise
+INTENTIONAL • Every choice is deliberate
+COHERENT   • Consistent, unified, cohesive
+CONFIDENT  • Bold, clear, trustworthy
+*/

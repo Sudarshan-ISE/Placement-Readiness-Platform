@@ -1,0 +1,426 @@
+/* KodNest Premium Build System - Layout System */
+/* Global page structure: Top Bar → Context Header → Primary + Secondary → Proof Footer */
+
+@import url('design-tokens.css');
+@import url('components.css');
+
+/* ============================================
+   PAGE CONTAINER
+   ============================================ */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+/* ============================================
+   TOP BAR
+   Left: Project name | Center: Progress | Right: Status
+   ============================================ */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-white);
+  border-bottom: var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  gap: var(--space-lg);
+}
+
+.top-bar-left {
+  flex: 0 0 auto;
+  min-width: 200px;
+}
+
+.top-bar-left .project-name {
+  font-family: var(--font-serif);
+  font-size: var(--type-h5);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.top-bar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.top-bar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* PROGRESS INDICATOR IN TOP BAR */
+.progress-text {
+  font-size: var(--type-body-small);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.progress-text .current {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ============================================
+   CONTEXT HEADER
+   Large serif headline, 1-line subtext
+   ============================================ */
+
+.context-header {
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  background-color: var(--color-background);
+  border-bottom: var(--border-subtle);
+}
+
+.context-header h1 {
+  margin: 0 0 var(--space-sm) 0;
+  font-family: var(--font-serif);
+  font-size: var(--type-h1);
+  color: var(--color-text-primary);
+  font-weight: 400;
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.context-header p {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  max-width: var(--width-text-max);
+}
+
+/* ============================================
+   MAIN WORKSPACE LAYOUT
+   Primary (70%) + Secondary (30%)
+   ============================================ */
+
+.workspace-container {
+  display: flex;
+  flex: 1;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  overflow-y: auto;
+}
+
+.primary-workspace {
+  flex: 0 0 70%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.secondary-panel {
+  flex: 0 0 30%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: sticky;
+  top: calc(var(--type-h4) + 30px);
+  height: fit-content;
+}
+
+/* WORKSPACE CONTENT CARD */
+.workspace-card {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--padding-card);
+}
+
+.workspace-card h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+}
+
+.workspace-card h3 {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.workspace-card h3:first-child {
+  margin-top: 0;
+}
+
+/* ============================================
+   SECONDARY PANEL COMPONENTS
+   ============================================ */
+
+/* STEP EXPLANATION */
+.step-explanation {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--padding-card);
+}
+
+.step-explanation h4 {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+.step-explanation p {
+  font-size: var(--type-body-small);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.step-explanation ol {
+  font-size: var(--type-body-small);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.step-explanation li {
+  margin-bottom: var(--space-xs);
+}
+
+/* PROMPT BOX - Copyable content section */
+.prompt-box {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--padding-card);
+}
+
+.prompt-box h5 {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  font-size: var(--type-h5);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.prompt-box-content {
+  background-color: var(--color-surface-hover);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  font-family: 'Courier New', monospace;
+  font-size: var(--type-body-xs);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: var(--space-sm);
+}
+
+.prompt-box button {
+  width: 100%;
+}
+
+/* ACTION BUTTONS SECTION */
+.secondary-actions {
+  background-color: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--padding-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.secondary-actions .btn-primary,
+.secondary-actions .btn-secondary,
+.secondary-actions .btn-tertiary {
+  width: 100%;
+}
+
+.secondary-actions h5 {
+  margin: 0 0 var(--space-md) 0;
+  font-size: var(--type-body-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   PROOF FOOTER
+   Persistent bottom section with checklist
+   ============================================ */
+
+.proof-footer {
+  margin-top: auto;
+  background-color: var(--color-white);
+  border-top: var(--border-normal);
+  padding: var(--space-lg);
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-raised);
+}
+
+.proof-footer-header {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-subtle);
+}
+
+.proof-footer-header h5 {
+  margin: 0;
+  font-size: var(--type-h5);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.proof-footer-header p {
+  margin: var(--space-xs) 0 0 0;
+  font-size: var(--type-body-small);
+  color: var(--color-text-secondary);
+}
+
+.proof-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+.proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.proof-item-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.proof-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.proof-item-label {
+  font-size: var(--type-body-small);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  color: var(--color-text-primary);
+}
+
+.proof-item-proof {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.proof-item input[type="checkbox"]:checked ~ .proof-item-proof {
+  display: flex;
+}
+
+.proof-item-proof textarea {
+  font-size: var(--type-body-xs);
+  min-height: 80px;
+  max-height: 120px;
+  resize: vertical;
+  padding: var(--space-sm);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+}
+
+.proof-item-proof input[type="file"] {
+  font-size: var(--type-body-xs);
+  cursor: pointer;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Tablet & Mobile
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .workspace-container {
+    flex-direction: column;
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .primary-workspace {
+    flex: 1;
+  }
+
+  .secondary-panel {
+    flex: 1;
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .top-bar-left,
+  .top-bar-center,
+  .top-bar-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .top-bar-left,
+  .top-bar-right {
+    flex: initial;
+  }
+
+  .context-header {
+    padding: var(--space-md);
+  }
+
+  .context-header h1 {
+    font-size: var(--type-h2);
+  }
+
+  .workspace-container {
+    padding: var(--space-md);
+  }
+
+  .proof-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-item-proof textarea {
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .context-header h1 {
+    font-size: var(--type-h3);
+  }
+
+  .top-bar-left .project-name {
+    font-size: var(--type-body);
+  }
+
+  .workspace-container {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+
+  .proof-footer {
+    padding: var(--space-md);
+  }
+}

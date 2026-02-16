@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KodNest Premium Build System - Design Guide</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+  <style>
+    /* Style Guide specific overrides */
+    .style-guide-nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 250px;
+      height: 100vh;
+      background-color: var(--color-white);
+      border-right: var(--border-subtle);
+      padding: var(--space-md);
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .style-guide-content {
+      margin-left: 250px;
+    }
+
+    .style-guide-nav h3 {
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: var(--type-h5);
+    }
+
+    .style-guide-nav h3:first-child {
+      margin-top: 0;
+    }
+
+    .style-guide-nav a {
+      display: block;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: 4px;
+      border-radius: var(--radius-sm);
+      font-size: var(--type-body-small);
+      color: var(--color-text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .style-guide-nav a:hover {
+      background-color: var(--color-surface-hover);
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    .section {
+      scroll-margin-top: 100px;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-normal);
+    }
+
+    .section-header h2 {
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+
+    .component-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .component-demo {
+      background-color: var(--color-white);
+      border: var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+    }
+
+    .component-label {
+      font-size: var(--type-body-xs);
+      font-weight: 600;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-loose);
+      margin-bottom: var(--space-sm);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .color-square {
+      width: 100%;
+      height: 120px;
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+    }
+
+    .color-name {
+      font-size: var(--type-body-small);
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .color-code {
+      font-family: 'Courier New', monospace;
+      font-size: var(--type-caption);
+      color: var(--color-text-tertiary);
+    }
+
+    .spacing-demo {
+      background-color: var(--color-surface-hover);
+      border: var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .spacing-item {
+      background-color: var(--color-white);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-sm);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .spacing-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .spacing-block {
+      background-color: var(--color-accent);
+      opacity: 0.2;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--type-caption);
+      color: var(--color-accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .spacing-label {
+      font-family: 'Courier New', monospace;
+      font-size: var(--type-caption);
+      color: var(--color-text-secondary);
+      display: flex-end;
+    }
+
+    .type-sample {
+      padding: var(--space-md);
+      background-color: var(--color-white);
+      border: var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .example-section {
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      background-color: var(--color-surface-hover);
+      border-radius: var(--radius-lg);
+      border: var(--border-subtle);
+    }
+
+    .state-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION SIDEBAR -->
+  <nav class="style-guide-nav">
+    <h1 style="font-size: var(--type-h5); margin: 0 0 var(--space-lg) 0;">KodNest Premium</h1>
+    
+    <h3>Foundations</h3>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#elevation">Elevation</a>
+    
+    <h3>Components</h3>
+    <a href="#buttons">Buttons</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#cards">Cards</a>
+    <a href="#badges">Badges</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#progress">Progress</a>
+    <a href="#states">States</a>
+    
+    <h3>Layout</h3>
+    <a href="#topbar">Top Bar</a>
+    <a href="#header">Context Header</a>
+    <a href="#workspace">Workspace</a>
+    <a href="#proof">Proof Footer</a>
+    <a href="#fullpage">Full Page Example</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="style-guide-content">
+    <div class="app-container">
+      <!-- PAGE HEADER -->
+      <header style="padding: var(--space-lg); background-color: var(--color-white); border-bottom: var(--border-subtle);">
+        <h1 style="margin: 0; font-family: var(--font-serif); font-size: var(--type-h2);">KodNest Premium Build System</h1>
+        <p style="margin: var(--space-sm) 0 0 0; color: var(--color-text-secondary);">Living design guide for calm, intentional, coherent, and confident interface design.</p>
+      </header>
+
+      <!-- CONTENT AREA -->
+      <main style="padding: var(--space-lg);">
+        
+        <!-- COLORS SECTION -->
+        <section id="colors" class="section">
+          <div class="section-header">
+            <h2>Color System</h2>
+            <p>Four core colors create visual hierarchy without visual noise. Maximum 4 colors across entire system.</p>
+          </div>
+
+          <div class="color-grid">
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #F7F6F3; border: 2px solid #E5E4E0;"></div>
+              <div class="color-name">Background</div>
+              <div class="color-code">#F7F6F3</div>
+            </div>
+
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #111111;"></div>
+              <div class="color-name">Primary Text</div>
+              <div class="color-code">#111111</div>
+            </div>
+
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #8B0000;"></div>
+              <div class="color-name">Accent (Deep Red)</div>
+              <div class="color-code">#8B0000</div>
+            </div>
+
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #4A7C59;"></div>
+              <div class="color-name">Success</div>
+              <div class="color-code">#4A7C59</div>
+            </div>
+
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #A68B3D;"></div>
+              <div class="color-name">Warning</div>
+              <div class="color-code">#A68B3D</div>
+            </div>
+
+            <div class="color-swatch">
+              <div class="color-square" style="background-color: #E5E4E0;"></div>
+              <div class="color-name">Border</div>
+              <div class="color-code">#E5E4E0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TYPOGRAPHY SECTION -->
+        <section id="typography" class="section">
+          <div class="section-header">
+            <h2>Typography</h2>
+            <p>Serif headings for confidence and visual hierarchy. Sans-serif body text for clarity and readability at 16–18px with 1.6–1.8 line height.</p>
+          </div>
+
+          <h3 style="margin-top: var(--space-lg); margin-bottom: var(--space-md);">Headings (Serif)</h3>
+          
+          <div class="type-sample">
+            <h1 style="margin: 0;">Heading 1 (42px, Serif)</h1>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--color-text-tertiary); font-size: var(--type-caption);">Large, confident, generous spacing</p>
+          </div>
+
+          <div class="type-sample">
+            <h2 style="margin: 0;">Heading 2 (32px, Serif)</h2>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--color-text-tertiary); font-size: var(--type-caption);">Section headers with visual weight</p>
+          </div>
+
+          <div class="type-sample">
+            <h3 style="margin: 0;">Heading 3 (24px, Serif)</h3>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--color-text-tertiary); font-size: var(--type-caption);">Subsection headers</p>
+          </div>
+
+          <h3 style="margin-top: var(--space-lg); margin-bottom: var(--space-md);">Body Text (Sans-serif)</h3>
+
+          <div class="type-sample">
+            <p style="margin: 0;">Body Text (16px) - This is the primary body text size used throughout the system. Maximum line length of 720px ensures comfortable reading. Line height of 1.6 provides ample breathing room for comfortable scanning and reading.</p>
+          </div>
+
+          <div class="type-sample">
+            <p style="margin: 0; font-size: var(--type-body-small);">Small Body Text (15px) - Used for secondary information, helper text, and captions. Still maintains full readability at smaller scale with adjusted line height.</p>
+          </div>
+
+          <div class="type-sample">
+            <p style="margin: 0; font-size: var(--type-body-xs); color: var(--color-text-tertiary);">Extra Small Text (14px) - Used sparingly for copyright, fine print, and metadata. Never use below 14px for body content.</p>
+          </div>
+        </section>
+
+        <!-- SPACING SECTION -->
+        <section id="spacing" class="section">
+          <div class="section-header">
+            <h2>Spacing System</h2>
+            <p>Consistent scale: 8px, 16px, 24px, 40px, 64px. Whitespace is part of design. Never use random values like 13px or 27px.</p>
+          </div>
+
+          <div class="spacing-demo">
+            <div class="spacing-item">
+              <div class="spacing-block" style="width: 8px; height: 40px;">xs</div>
+              <div class="spacing-label">--space-xs: 8px</div>
+            </div>
+
+            <div class="spacing-item">
+              <div class="spacing-block" style="width: 16px; height: 40px;">sm</div>
+              <div class="spacing-label">--space-sm: 16px</div>
+            </div>
+
+            <div class="spacing-item">
+              <div class="spacing-block" style="width: 24px; height: 40px;">md</div>
+              <div class="spacing-label">--space-md: 24px</div>
+            </div>
+
+            <div class="spacing-item">
+              <div class="spacing-block" style="width: 40px; height: 40px;">lg</div>
+              <div class="spacing-label">--space-lg: 40px</div>
+            </div>
+
+            <div class="spacing-item">
+              <div class="spacing-block" style="width: 64px; height: 40px;">xl</div>
+              <div class="spacing-label">--space-xl: 64px</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ELEVATION & BORDERS SECTION -->
+        <section id="elevation" class="section">
+          <div class="section-header">
+            <h2>Elevation & Borders</h2>
+            <p>No shadows, no glassmorphism. Subtle borders define hierarchy. Consistent border radius and focus states.</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+            <div style="background-color: var(--color-white); border: 1px solid #E5E4E0; border-radius: 6px; padding: var(--space-md);">
+              <p style="margin: 0; font-size: var(--type-caption); color: var(--color-text-tertiary); text-transform: uppercase; font-weight: 600; margin-bottom: var(--space-sm);">Subtle Border</p>
+              <p style="margin: 0;">Cards and secondary elements use subtle 1px borders with light gray color.</p>
+            </div>
+
+            <div style="background-color: var(--color-white); border: 1px solid #D0CFCA; border-radius: 6px; padding: var(--space-md);">
+              <p style="margin: 0; font-size: var(--type-caption); color: var(--color-text-tertiary); text-transform: uppercase; font-weight: 600; margin-bottom: var(--space-sm);">Normal Border</p>
+              <p style="margin: 0;">Primary elements and containers use normal weight borders for definition.</p>
+            </div>
+
+            <div style="background-color: var(--color-white); border: 2px solid #8B0000; border-radius: 6px; padding: var(--space-md);">
+              <p style="margin: 0; font-size: var(--type-caption); color: #8B0000; text-transform: uppercase; font-weight: 600; margin-bottom: var(--space-sm);">Focus Border</p>
+              <p style="margin: 0;">Interactive elements in focus state use 2px accent color border.</p>
+            </div>
+
+            <div style="background-color: var(--color-white); border: 2px solid #D47979; border-radius: 6px; padding: var(--space-md);">
+              <p style="margin: 0; font-size: var(--type-caption); color: #8B4D4D; text-transform: uppercase; font-weight: 600; margin-bottom: var(--space-sm);">Error Border</p>
+              <p style="margin: 0;">Error states use subtle error color with clear visual distinction.</p>
+            </div>
+          </div>
+
+          <h3>Border Radius</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg);">
+            <div style="background-color: #8B0000; border-radius: 4px; padding: var(--space-lg); color: white; text-align: center; font-size: var(--type-caption);">Radius: 4px (Small)</div>
+            <div style="background-color: #8B0000; border-radius: 6px; padding: var(--space-lg); color: white; text-align: center; font-size: var(--type-caption);">Radius: 6px (Medium)</div>
+            <div style="background-color: #8B0000; border-radius: 8px; padding: var(--space-lg); color: white; text-align: center; font-size: var(--type-caption);">Radius: 8px (Large)</div>
+          </div>
+        </section>
+
+        <!-- BUTTONS SECTION -->
+        <section id="buttons" class="section">
+          <div class="section-header">
+            <h2>Buttons</h2>
+            <p>Primary = solid deep red. Secondary = outlined. Same hover effects and border radius everywhere.</p>
+          </div>
+
+          <h3>Default States</h3>
+          <div class="state-group" style="margin-bottom: var(--space-lg);">
+            <button class="btn-primary">Primary Button</button>
+            <button class="btn-secondary">Secondary Button</button>
+            <button class="btn-tertiary">Tertiary Button</button>
+          </div>
+
+          <h3>Hover States</h3>
+          <div class="state-group" style="margin-bottom: var(--space-lg);">
+            <button class="btn-primary" style="background-color: #6B0000; border-color: #6B0000;">Primary Hover</button>
+            <button class="btn-secondary" style="background-color: #F0EFEB; border-color: #6B0000; color: #6B0000;">Secondary Hover</button>
+            <button class="btn-tertiary" style="color: #8B0000; background-color: #F0EFEB;">Tertiary Hover</button>
+          </div>
+
+          <h3>Disabled State</h3>
+          <div class="state-group">
+            <button class="btn-primary" disabled>Primary Disabled</button>
+            <button class="btn-secondary" disabled>Secondary Disabled</button>
+            <button class="btn-tertiary" disabled>Tertiary Disabled</button>
+          </div>
+        </section>
+
+        <!-- INPUTS SECTION -->
+        <section id="inputs" class="section">
+          <div class="section-header">
+            <h2>Form Inputs</h2>
+            <p>Clean borders, no heavy shadows. Clear focus state with accent color.</p>
+          </div>
+
+          <h3>Text Input</h3>
+          <div class="component-group">
+            <div class="component-demo">
+              <div class="form-group">
+                <label>Default State</label>
+                <input type="text" placeholder="Enter text...">
+              </div>
+            </div>
+
+            <div class="component-demo">
+              <div class="form-group">
+                <label>Focus State</label>
+                <input type="text" placeholder="Focused input" style="border-color: #8B0000; box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1), inset 0 0 0 1px #8B0000;">
+              </div>
+            </div>
+
+            <div class="component-demo">
+              <div class="form-group error">
+                <label>Error State</label>
+                <input type="text" placeholder="Error input">
+                <div class="error-message">✓ This field has an error</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Text Area</h3>
+          <div class="component-demo">
+            <div class="form-group">
+              <label>Multi-line text input</label>
+              <textarea placeholder="Enter multiple lines of text..."></textarea>
+            </div>
+          </div>
+
+          <h3>Select Dropdown</h3>
+          <div class="component-group">
+            <div class="component-demo">
+              <div class="form-group">
+                <label>Choose an option</label>
+                <select>
+                  <option selected disabled>Select...</option>
+                  <option>Option One</option>
+                  <option>Option Two</option>
+                  <option>Option Three</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="component-demo">
+              <div class="form-group">
+                <label>Disabled select</label>
+                <select disabled>
+                  <option selected>Disabled option</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <h3>Checkboxes</h3>
+          <div class="component-demo">
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="check1">
+                <label for="check1">Checkbox option one</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="check2" checked>
+                <label for="check2">Checkbox option two (checked)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="check3" disabled>
+                <label for="check3">Checkbox option three (disabled)</label>
+              </div>
+            </div>
+          </div>
+
+          <h3>Radio Buttons</h3>
+          <div class="component-demo">
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="radio1" name="option">
+                <label for="radio1">Radio option one</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="radio2" name="option" checked>
+                <label for="radio2">Radio option two (selected)</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="radio3" name="option" disabled>
+                <label for="radio3">Radio option three (disabled)</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARDS SECTION -->
+        <section id="cards" class="section">
+          <div class="section-header">
+            <h2>Cards</h2>
+            <p>Subtle border, no drop shadows, balanced padding. Main content containers.</p>
+          </div>
+
+          <div class="component-group">
+            <div class="card">
+              <h4 style="margin-top: 0;">Basic Card</h4>
+              <p style="margin: 0;">Subtle border, clean white background. Perfect for grouping related content and creating visual hierarchy.</p>
+            </div>
+
+            <div class="card elevated">
+              <h4 style="margin-top: 0;">Elevated Card</h4>
+              <p style="margin: 0;">Uses normal border weight and subtle shadow for slight depth. Used for primary content areas.</p>
+            </div>
+
+            <div class="card">
+              <header style="margin: 0 0 var(--space-md) 0; padding: 0 0 var(--space-md) 0; border-bottom: 1px solid #E5E4E0;">
+                <h4 style="margin: 0;">Card with Header</h4>
+              </header>
+              <p style="margin: 0;">Cards can include headers and footers for better content organization and visual structure.</p>
+              <footer style="margin: var(--space-md) 0 0 0; padding: var(--space-md) 0 0 0; border-top: 1px solid #E5E4E0;">
+                <button class="btn-tertiary" style="padding: 6px 12px; font-size: 14px;">Action</button>
+              </footer>
+            </div>
+          </div>
+        </section>
+
+        <!-- BADGES SECTION -->
+        <section id="badges" class="section">
+          <div class="section-header">
+            <h2>Badges & Status Indicators</h2>
+            <p>Small visual indicators for status, states, and metadata.</p>
+          </div>
+
+          <h3>Color Badges</h3>
+          <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-lg);">
+            <span class="badge badge-primary">Primary</span>
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-warning">Warning</span>
+            <span class="badge badge-neutral">Neutral</span>
+          </div>
+
+          <h3>Status Badges</h3>
+          <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+            <span class="status-badge not-started">Not Started</span>
+            <span class="status-badge in-progress">In Progress</span>
+            <span class="status-badge shipped">Shipped</span>
+          </div>
+        </section>
+
+        <!-- ALERTS SECTION -->
+        <section id="alerts" class="section">
+          <div class="section-header">
+            <h2>Alerts</h2>
+            <p>Success, warning, error, and info messages. Explain what went wrong + how to fix. Never blame user.</p>
+          </div>
+
+          <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <div class="alert-content">
+              <div class="alert-title">Success!</div>
+              <p class="alert-message" style="margin: 0;">Your changes have been saved successfully. No further action is required.</p>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            <span class="alert-icon">ℹ</span>
+            <div class="alert-content">
+              <div class="alert-title">Information</div>
+              <p class="alert-message" style="margin: 0;">This is an informational message. It provides context about the current state or action.</p>
+            </div>
+          </div>
+
+          <div class="alert alert-warning">
+            <span class="alert-icon">⚠</span>
+            <div class="alert-content">
+              <div class="alert-title">Warning</div>
+              <p class="alert-message" style="margin: 0;">This action cannot be undone. Please review your changes before proceeding.</p>
+            </div>
+          </div>
+
+          <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <div class="alert-content">
+              <div class="alert-title">Error Occurred</div>
+              <p class="alert-message" style="margin: 0;">The server failed to respond. Please check your connection and try again.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRESS & INDICATORS SECTION -->
+        <section id="progress" class="section">
+          <div class="section-header">
+            <h2>Progress & Indicators</h2>
+            <p>Visual indicators for progress, status, and multi-step processes.</p>
+          </div>
+
+          <h3>Progress Indicator</h3>
+          <div class="component-demo" style="display: flex; justify-content: center; padding: var(--space-lg);">
+            <div class="progress-indicator">
+              <div class="progress-step completed">
+                <div class="progress-step-number">✓</div>
+                <div class="progress-step-label">Design</div>
+              </div>
+              <div class="progress-line active"></div>
+              <div class="progress-step active">
+                <div class="progress-step-number">2</div>
+                <div class="progress-step-label">Development</div>
+              </div>
+              <div class="progress-line"></div>
+              <div class="progress-step">
+                <div class="progress-step-number">3</div>
+                <div class="progress-step-label">Testing</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMPTY & ERROR STATES SECTION -->
+        <section id="states" class="section">
+          <div class="section-header">
+            <h2>Empty & Error States</h2>
+            <p>Provide next action for empty states. Explain what went wrong + solution for errors. Never feel dead.</p>
+          </div>
+
+          <h3>Empty State</h3>
+          <div class="card" style="margin-bottom: var(--space-lg);">
+            <div class="empty-state">
+              <div class="empty-state-icon">📂</div>
+              <h4 class="empty-state-title">No projects yet</h4>
+              <p class="empty-state-description">Create your first project to get started with building. Your projects will appear here once created.</p>
+              <div class="empty-state-action">
+                <button class="btn-primary">Create Project</button>
+              </div>
+            </div>
+          </div>
+
+          <h3>Error State</h3>
+          <div class="card">
+            <div class="error-state">
+              <div class="error-state-icon">✕</div>
+              <h4 class="error-state-title">Failed to load content</h4>
+              <p class="error-state-description">Something went wrong while loading your data. This is often caused by network issues or server errors.</p>
+              <div class="error-state-details">Error Code: 503 Service Unavailable<br/>Status: The server is currently unavailable.</div>
+              <div class="error-state-help">
+                <h5 style="margin-top: 0; color: #7A6A2F;">What you can do:</h5>
+                <p>• Check your internet connection</p>
+                <p>• Wait a few moments and try again</p>
+                <p>• Contact support if the problem persists</p>
+              </div>
+              <button class="btn-primary">Try Again</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAYOUT COMPONENTS -->
+        <section id="topbar" class="section">
+          <div class="section-header">
+            <h2>Top Bar</h2>
+            <p>Sticky header with project name (left), progress indicator (center), status badge (right).</p>
+          </div>
+
+          <div class="card" style="margin-bottom: var(--space-lg);">
+            <div class="top-bar" style="margin: -24px -24px 0 -24px;">
+              <div class="top-bar-left">
+                <p class="project-name">My Project</p>
+              </div>
+              <div class="top-bar-center">
+                <p class="progress-text">Step <span class="current">2</span> / 5</p>
+              </div>
+              <div class="top-bar-right">
+                <span class="status-badge in-progress">In Progress</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="header" class="section">
+          <div class="section-header">
+            <h2>Context Header</h2>
+            <p>Large serif headline with 1-line subtext. Clear purpose statement, no hype language.</p>
+          </div>
+
+          <div class="context-header" style="margin: -24px -24px var(--space-lg) -24px; border: var(--border-subtle); border-radius: var(--radius-lg); border-bottom: var(--border-subtle);">
+            <h1>Build Your First Component</h1>
+            <p>Start by designing a simple button component with clear states and smooth interactions.</p>
+          </div>
+        </section>
+
+        <section id="workspace" class="section">
+          <div class="section-header">
+            <h2>Workspace Layout</h2>
+            <p>70% primary workspace for main interaction. 30% secondary panel with explanations, prompts, and actions.</p>
+          </div>
+
+          <div class="card">
+            <p style="margin-top: 0; color: var(--color-text-secondary);">Primary Workspace (70%)</p>
+            <div style="background-color: var(--color-surface-hover); padding: var(--space-lg); border-radius: var(--radius-md); margin-bottom: var(--space-md); text-align: center; color: var(--color-text-tertiary);">
+              Main product interaction area
+            </div>
+
+            <div style="display: grid; grid-template-columns: 70% 30%; gap: var(--space-md);">
+              <div style="background-color: var(--color-surface-hover); padding: var(--space-lg); border-radius: var(--radius-md); text-align: center; color: var(--color-text-tertiary);">
+                70% Primary Content
+              </div>
+              <div style="background-color: var(--color-surface-hover); padding: var(--space-lg); border-radius: var(--radius-md); text-align: center; color: var(--color-text-tertiary);">
+                30% Secondary
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="proof" class="section">
+          <div class="section-header">
+            <h2>Proof Footer</h2>
+            <p>Persistent checklist with four completion criteria. Each requires user proof input (text, screenshot, or link).</p>
+          </div>
+
+          <div class="card">
+            <div class="proof-footer" style="margin: -24px -24px -24px -24px; border: none; padding: var(--space-lg);">
+              <div class="proof-footer-header">
+                <h5>Implementation Checklist</h5>
+                <p>Mark each item complete once verified</p>
+              </div>
+
+              <div class="proof-checklist">
+                <div class="proof-item">
+                  <div class="proof-item-header">
+                    <input type="checkbox" id="proof1">
+                    <label for="proof1" class="proof-item-label">UI Built</label>
+                  </div>
+                  <div class="proof-item-proof">
+                    <textarea placeholder="Describe the UI changes or paste a screenshot link..."></textarea>
+                  </div>
+                </div>
+
+                <div class="proof-item">
+                  <div class="proof-item-header">
+                    <input type="checkbox" id="proof2" checked>
+                    <label for="proof2" class="proof-item-label">Logic Working</label>
+                  </div>
+                  <div class="proof-item-proof">
+                    <textarea placeholder="Describe the functionality or paste test results...">Component responds to user interactions correctly</textarea>
+                  </div>
+                </div>
+
+                <div class="proof-item">
+                  <div class="proof-item-header">
+                    <input type="checkbox" id="proof3">
+                    <label for="proof3" class="proof-item-label">Test Passed</label>
+                  </div>
+                  <div class="proof-item-proof">
+                    <textarea placeholder="Describe tests or share test output..."></textarea>
+                  </div>
+                </div>
+
+                <div class="proof-item">
+                  <div class="proof-item-header">
+                    <input type="checkbox" id="proof4">
+                    <label for="proof4" class="proof-item-label">Deployed</label>
+                  </div>
+                  <div class="proof-item-proof">
+                    <textarea placeholder="Share deployment details or link..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL PAGE EXAMPLE -->
+        <section id="fullpage" class="section">
+          <div class="section-header">
+            <h2>Full Page Example</h2>
+            <p>Complete layout showing all components working together: Top Bar → Context Header → Primary + Secondary → Proof Footer.</p>
+          </div>
+
+          <div style="border: var(--border-normal); border-radius: var(--radius-lg); overflow: hidden; background-color: var(--color-background); margin-bottom: var(--space-lg);">
+            <div class="app-container">
+              <!-- TOP BAR -->
+              <div class="top-bar">
+                <div class="top-bar-left">
+                  <p class="project-name">Design System Demo</p>
+                </div>
+                <div class="top-bar-center">
+                  <p class="progress-text">Step <span class="current">3</span> / 5</p>
+                </div>
+                <div class="top-bar-right">
+                  <span class="status-badge in-progress">In Progress</span>
+                </div>
+              </div>
+
+              <!-- CONTEXT HEADER -->
+              <div class="context-header">
+                <h1>Build a Complete Design System</h1>
+                <p>Learn how to structure and implement a professional, enterprise-grade design system.</p>
+              </div>
+
+              <!-- WORKSPACE -->
+              <div class="workspace-container">
+                <!-- PRIMARY WORKSPACE -->
+                <div class="primary-workspace">
+                  <div class="workspace-card">
+                    <h2>Design Principles</h2>
+                    <p>The foundation of our system rests on four core principles that guide every decision.</p>
+                    
+                    <h3>Calm</h3>
+                    <p>Nothing flashy or loud. Every element serves a clear purpose without distraction or noise.</p>
+
+                    <h3>Intentional</h3>
+                    <p>Every pixel, every color, every spacing value is chosen with deliberate consideration.</p>
+
+                    <h3>Coherent</h3>
+                    <p>The system feels like one mind designed it. Visual consistency across all components and pages.</p>
+
+                    <h3>Confident</h3>
+                    <p>Bold, clear layouts that communicate purpose and inspire trust in our product.</p>
+                  </div>
+
+                  <div class="workspace-card">
+                    <h2>Component Library</h2>
+                    <p>A complete set of reusable components built on our design tokens.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+                      <button class="btn-primary">Primary Button</button>
+                      <button class="btn-secondary">Secondary Button</button>
+                    </div>
+
+                    <div style="margin-top: var(--space-md);">
+                      <div class="form-group">
+                        <label>Input Field</label>
+                        <input type="text" placeholder="Clean, focused input">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SECONDARY PANEL -->
+                <div class="secondary-panel">
+                  <div class="step-explanation">
+                    <h4>Step Details</h4>
+                    <p>Complete each of these tasks to finish this step:</p>
+                    <ol>
+                      <li>Review the design principles above</li>
+                      <li>Explore each component in the library</li>
+                      <li>Mark proof items as you complete</li>
+                    </ol>
+                  </div>
+
+                  <div class="prompt-box">
+                    <h5>Implementation Prompt</h5>
+                    <div class="prompt-box-content">Build a button component with primary and secondary states. Ensure smooth 200ms transitions and clear focus indicators for accessibility.</div>
+                    <button class="btn-primary">Copy Prompt</button>
+                  </div>
+
+                  <div class="secondary-actions">
+                    <h5>Actions</h5>
+                    <button class="btn-primary">Build in Lovable</button>
+                    <button class="btn-secondary">It Worked!</button>
+                    <button class="btn-secondary">Report Error</button>
+                    <button class="btn-tertiary">Add Screenshot</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PROOF FOOTER -->
+              <div class="proof-footer">
+                <div class="proof-footer-header">
+                  <h5>Implementation Checklist</h5>
+                </div>
+
+                <div class="proof-checklist">
+                  <div class="proof-item">
+                    <div class="proof-item-header">
+                      <input type="checkbox" id="ex-proof1" checked>
+                      <label for="ex-proof1" class="proof-item-label">UI Built</label>
+                    </div>
+                    <div class="proof-item-proof">
+                      <textarea>All components styled and responsive</textarea>
+                    </div>
+                  </div>
+
+                  <div class="proof-item">
+                    <div class="proof-item-header">
+                      <input type="checkbox" id="ex-proof2">
+                      <label for="ex-proof2" class="proof-item-label">Logic Working</label>
+                    </div>
+                    <div class="proof-item-proof">
+                      <textarea placeholder="Test interactions..."></textarea>
+                    </div>
+                  </div>
+
+                  <div class="proof-item">
+                    <div class="proof-item-header">
+                      <input type="checkbox" id="ex-proof3">
+                      <label for="ex-proof3" class="proof-item-label">Test Passed</label>
+                    </div>
+                    <div class="proof-item-proof">
+                      <textarea placeholder="Run tests..."></textarea>
+                    </div>
+                  </div>
+
+                  <div class="proof-item">
+                    <div class="proof-item-header">
+                      <input type="checkbox" id="ex-proof4">
+                      <label for="ex-proof4" class="proof-item-label">Deployed</label>
+                    </div>
+                    <div class="proof-item-proof">
+                      <textarea placeholder="Verify live..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

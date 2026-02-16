@@ -1,0 +1,247 @@
+/* KodNest Premium Build System - Design Tokens */
+/* A calm, intentional, and coherent design foundation */
+
+:root {
+  /* COLOR SYSTEM - Maximum 4 colors across entire system */
+  --color-background: #F7F6F3;
+  --color-text-primary: #111111;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-accent: #8B0000;
+  --color-success: #4A7C59;
+  --color-warning: #A68B3D;
+  --color-border: #E5E4E0;
+  --color-border-subtle: #F0EFEB;
+  --color-white: #FFFFFF;
+  --color-surface-hover: #F0EFEB;
+
+  /* TYPOGRAPHY SCALE */
+  /* Headings: Serif font, large, confident, generous spacing */
+  --font-serif: 'Georgia', 'Garamond', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  
+  /* Type sizes */
+  --type-h1: 2.625rem; /* 42px */
+  --type-h2: 2rem; /* 32px */
+  --type-h3: 1.5rem; /* 24px */
+  --type-h4: 1.25rem; /* 20px */
+  --type-h5: 1.125rem; /* 18px */
+  --type-body: 1rem; /* 16px */
+  --type-body-small: 0.9375rem; /* 15px */
+  --type-body-xs: 0.875rem; /* 14px */
+  --type-caption: 0.8125rem; /* 13px */
+  
+  /* Line heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+  
+  /* Letter spacing */
+  --letter-spacing-normal: 0;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-loose: 0.04em;
+
+  /* SPACING SYSTEM - Consistent scale: 8, 16, 24, 40, 64 */
+  --space-xs: 0.5rem; /* 8px */
+  --space-sm: 1rem; /* 16px */
+  --space-md: 1.5rem; /* 24px */
+  --space-lg: 2.5rem; /* 40px */
+  --space-xl: 4rem; /* 64px */
+
+  /* COMPONENT PADDING */
+  --padding-button: var(--space-xs) var(--space-sm);
+  --padding-input: var(--space-sm) var(--space-sm);
+  --padding-card: var(--space-md);
+  --padding-section: var(--space-lg);
+
+  /* BORDER RADIUS - Consistent, subtle */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* BORDERS */
+  --border-subtle: 1px solid var(--color-border-subtle);
+  --border-normal: 1px solid var(--color-border);
+  --border-focus: 2px solid var(--color-accent);
+  --border-error: 2px solid #D47979;
+
+  /* TRANSITIONS - Calm, no bounce, no parallax */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+
+  /* SHADOWS - Minimal, no heaviness */
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-focus: 0 0 0 3px rgba(139, 0, 0, 0.1);
+
+  /* LAYOUT WIDTHS */
+  --width-primary: 70%;
+  --width-secondary: 30%;
+  --width-text-max: 720px;
+
+  /* Z-INDEX SCALE */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-topbar: 500;
+
+  /* FOCUS STATES - Accessibility */
+  --focus-outline: 2px solid var(--color-accent);
+  --focus-outline-offset: 2px;
+}
+
+/* RESET & BASE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+/* TYPOGRAPHIC STYLES */
+h1 {
+  font-family: var(--font-serif);
+  font-size: var(--type-h1);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: var(--type-h2);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: var(--type-h3);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  font-weight: 400;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: var(--type-h4);
+  line-height: var(--line-height-tight);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+h5 {
+  font-family: var(--font-sans);
+  font-size: var(--type-h5);
+  line-height: var(--line-height-tight);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-primary);
+}
+
+p {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+  max-width: var(--width-text-max);
+}
+
+p.text-secondary {
+  color: var(--color-text-secondary);
+  font-size: var(--type-body-small);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: #6B0000;
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* UTILITY CLASSES */
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+.text-small {
+  font-size: var(--type-body-small);
+}
+
+.text-xs {
+  font-size: var(--type-body-xs);
+}
+
+.text-caption {
+  font-size: var(--type-caption);
+}
+
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+
+.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
